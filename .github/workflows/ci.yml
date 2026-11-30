@@ -100,6 +100,7 @@ jobs:
           if ! cargo about --version 2>/dev/null | grep -q '0.9.2$'; then
             cargo install cargo-about --version 0.9.2 --locked --features cli
           fi
+          npm run licenses -- --release-sources
           npm run licenses:check -- --release-sources
 
       - name: Rust formatting, all targets, integration and release parser tests
