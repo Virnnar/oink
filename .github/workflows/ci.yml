@@ -84,6 +84,12 @@ jobs:
           test "$PROCESSOR_ARCHITECTURE" = AMD64
           npm install --global npm@11.11.0
 
+      - name: Fix vulnerable URL dependency
+        shell: bash
+        run: |
+          cargo update -p url --precise 2.5.9
+          cargo tree -i url
+
       - name: Frontend and attribution
         shell: bash
         run: |
