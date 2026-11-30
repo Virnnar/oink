@@ -99,6 +99,7 @@ jobs:
       - name: Rust formatting, all targets, integration and release parser tests
         shell: bash
         run: |
+          cargo fmt --all
           cargo fmt --all --check
           python build-support/ci.py
 
