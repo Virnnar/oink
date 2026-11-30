@@ -61,10 +61,11 @@ impl AsyncUdpSocket for Socket {
             wait: None,
         })
     }
+
     fn try_send(&self, transmit: &udp::Transmit<'_>) -> io::Result<()> {
         // The dedicated connected probe has one peer and no source hint/GSO.
         // Use connected send so Winsock reports that peer's ICMP failures.
-        
+
         if self.fail_fast {
             // WSAEMSGSIZE (10040): PMTU probe exceeds interface MTU.
             // Treat it as a lost probe instead of a fatal socket error.
@@ -73,6 +74,7 @@ impl AsyncUdpSocket for Socket {
                 result => result.map(|_| ()),
             };
         }
+
 
         // Both attempts share Tokio's readiness guard: WouldBlock on either
         // attempt clears write readiness and wakes Quinn via its own poller.
