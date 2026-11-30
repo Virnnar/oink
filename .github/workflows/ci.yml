@@ -114,6 +114,13 @@ jobs:
       - name: Compile and inspect Windows MSI without installation
         if: runner.os == 'Windows'
         run: python build-support/package.py --public-version --platform windows --sequence 1 --output-root "${{ runner.temp }}/package-check"
+      - name: Upload Windows MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: Oink-Windows-x64-PMTU-Fix
+          path: '**/*.msi'
+          if-no-files-found: error
+          retention-days: 30
       - name: Dependency policy
         shell: bash
         run: |
